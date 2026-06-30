@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Razeen — Economic Analysis &amp; Financial Markets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E1A2B;
+    --ink-2:#13243B;
+    --paper:#F6F4EF;
+    --gold:#C99A4A;
+    --gold-bright:#E3B567;
+    --line:rgba(246,244,239,0.14);
+    --muted:rgba(246,244,239,0.62);
+    --green:#5B8C6E;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--gold); color:var(--ink);}
+
+  a{color:inherit; text-decoration:none;}
+
+  .wrap{
+    max-width:980px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(14,26,43,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex; justify-content:space-between; align-items:center;
+    height:64px;
+  }
+  .logo{
+    font-family:'Fraunces', serif;
+    font-size:1.15rem;
+    font-weight:600;
+    letter-spacing:0.01em;
+  }
+  .logo span{color:var(--gold-bright);}
+  .navlinks{display:flex; gap:32px; font-size:0.88rem; color:var(--muted);}
+  .navlinks a{transition:color .2s ease;}
+  .navlinks a:hover{color:var(--gold-bright);}
+
+  /* HERO */
+  header.hero{
+    padding:110px 0 90px;
+    position:relative;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.78rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--gold-bright);
+    margin-bottom:22px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:7px; height:7px;
+    background:var(--green);
+    border-radius:50%;
+    display:inline-block;
+    box-shadow:0 0 0 4px rgba(91,140,110,0.18);
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:clamp(2.4rem, 5.6vw, 3.9rem);
+    line-height:1.06;
+    letter-spacing:-0.01em;
+    max-width:11ch;
+  }
+  h1 em{
+    font-style:italic;
+    color:var(--gold-bright);
+    font-weight:400;
+  }
+  .hero-sub{
+    margin-top:26px;
+    font-size:1.08rem;
+    color:var(--muted);
+    max-width:46ch;
+  }
+  .hero-cta{
+    margin-top:38px;
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    font-size:0.88rem;
+    font-weight:600;
+    padding:13px 24px;
+    border-radius:3px;
+    transition:all .2s ease;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .btn-primary{
+    background:var(--gold-bright);
+    color:var(--ink);
+  }
+  .btn-primary:hover{background:var(--paper);}
+  .btn-ghost{
+    border:1px solid var(--line);
+    color:var(--paper);
+  }
+  .btn-ghost:hover{border-color:var(--gold-bright); color:var(--gold-bright);}
+
+  /* TICKER LINE — signature element */
+  .ticker{
+    position:absolute;
+    bottom:0; left:0; right:0;
+    height:64px;
+    overflow:hidden;
+    opacity:0.9;
+  }
+  .ticker svg{width:100%; height:100%; display:block;}
+  .ticker path{
+    fill:none;
+    stroke:var(--gold);
+    stroke-width:1.5;
+    stroke-dasharray:1400;
+    stroke-dashoffset:1400;
+    animation:draw 2.6s ease-out forwards;
+  }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+
+  /* SECTION SHARED */
+  section{padding:64px 0;}
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    border-bottom:1px solid var(--line);
+    padding-bottom:18px;
+    margin-bottom:40px;
+  }
+  .section-head h2{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:1.65rem;
+  }
+  .section-tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.75rem;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+  }
+
+  /* ABOUT */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:48px;
+  }
+  .about-grid p{color:var(--muted); margin-bottom:16px; font-size:0.98rem;}
+  .stat-list{
+    display:flex;
+    flex-direction:column;
+    gap:0;
+    border-top:1px solid var(--line);
+  }
+  .stat{
+    display:flex;
+    justify-content:space-between;
+    padding:14px 0;
+    border-bottom:1px solid var(--line);
+    font-size:0.92rem;
+  }
+  .stat .k{color:var(--muted);}
+  .stat .v{font-weight:600; text-align:right;}
+
+  /* PROJECTS */
+  .positions{
+    display:flex;
+    flex-direction:column;
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .position{
+    background:var(--ink);
+    padding:28px;
+    display:grid;
+    grid-template-columns:120px 1fr 110px;
+    gap:24px;
+    align-items:start;
+    transition:background .2s ease;
+  }
+  .position:hover{background:var(--ink-2);}
+  .pos-ticker{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.95rem;
+    color:var(--gold-bright);
+    font-weight:600;
+  }
+  .pos-status{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.68rem;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--muted);
+    margin-top:6px;
+    display:block;
+  }
+  .pos-body h3{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:1.18rem;
+    margin-bottom:8px;
+  }
+  .pos-body p{color:var(--muted); font-size:0.92rem; max-width:54ch;}
+  .pos-tags{margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;}
+  .pos-tags span{
+    font-size:0.72rem;
+    font-family:'JetBrains Mono', monospace;
+    color:var(--muted);
+    border:1px solid var(--line);
+    padding:3px 9px;
+    border-radius:20px;
+  }
+  .pos-link{
+    text-align:right;
+    font-size:0.85rem;
+    color:var(--muted);
+    white-space:nowrap;
+  }
+  .position:hover .pos-link{color:var(--gold-bright);}
+
+  /* EXPERIENCE */
+  .exp-list{display:flex; flex-direction:column;}
+  .exp-item{
+    display:grid;
+    grid-template-columns:140px 1fr;
+    gap:24px;
+    padding:20px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .exp-item:first-child{padding-top:0;}
+  .exp-date{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.78rem;
+    color:var(--muted);
+  }
+  .exp-item h3{font-size:1rem; font-weight:600; margin-bottom:4px;}
+  .exp-item .org{color:var(--gold-bright); font-size:0.88rem; margin-bottom:6px;}
+  .exp-item p{color:var(--muted); font-size:0.9rem;}
+
+  /* FOOTER / CONTACT */
+  footer{
+    padding:70px 0 50px;
+    border-top:1px solid var(--line);
+    margin-top:30px;
+  }
+  footer h2{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:2rem;
+    margin-bottom:18px;
+    max-width:14ch;
+  }
+  .contact-row{
+    display:flex;
+    gap:28px;
+    flex-wrap:wrap;
+    margin-top:30px;
+  }
+  .contact-row a{
+    font-size:0.92rem;
+    color:var(--muted);
+    border-bottom:1px solid transparent;
+    padding-bottom:2px;
+    transition:all .2s ease;
+  }
+  .contact-row a:hover{color:var(--gold-bright); border-color:var(--gold-bright);}
+  .fine{
+    margin-top:50px;
+    font-size:0.78rem;
+    color:rgba(246,244,239,0.35);
+    font-family:'JetBrains Mono', monospace;
+  }
+
+  @media (max-width:720px){
+    .about-grid{grid-template-columns:1fr;}
+    .position{grid-template-columns:1fr; gap:10px;}
+    .pos-link{text-align:left;}
+    .exp-item{grid-template-columns:1fr; gap:6px;}
+    .navlinks{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">Razeen <span>K.</span></div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Open to graduate &amp; analyst roles — 2026</div>
+    <h1>Markets, data, <em>and the questions</em> behind both.</h1>
+    <p class="hero-sub">BCom Honours candidate in Economic Analysis of Financial Markets at the University of Cape Town, CFA Level I candidate, with a background in applied statistics and a research interest in how real-world events move asset prices.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View projects</a>
+      <a href="#" class="btn btn-ghost">Download CV ↓</a>
+    </div>
+  </div>
+  <div class="ticker">
+    <svg viewBox="0 0 980 64" preserveAspectRatio="none">
+      <path d="M0,40 L60,38 L120,44 L180,30 L240,34 L300,18 L360,26 L420,14 L480,22 L540,12 L600,20 L660,8 L720,16 L780,6 L840,12 L900,2 L980,10" />
+    </svg>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>About</h2>
+      <span class="section-tag">Profile</span>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>I'm an Honours student at UCT working at the intersection of empirical finance and economic policy. My recent research examined how global and domestic platinum group metals (PGM) price drivers transmit into South African PGM equity returns, using time-series methods and OLS with robust standard errors, work that earned a 77% distinction.</p>
+        <p>I'm currently building out a portfolio of applied projects connecting econometric methods to real markets, starting with an event study of South African equities around national and local elections. I'm interested in roles spanning investment management, equity research, and political/macro risk analysis.</p>
+      </div>
+      <div class="stat-list">
+        <div class="stat"><span class="k">Institution</span><span class="v">University of Cape Town</span></div>
+        <div class="stat"><span class="k">Programme</span><span class="v">BCom Hons, Econ. Analysis of Financial Markets</span></div>
+        <div class="stat"><span class="k">Background</span><span class="v">Applied Statistics (BSc)</span></div>
+        <div class="stat"><span class="k">Certification</span><span class="v">CFA Level I Candidate</span></div>
+        <div class="stat"><span class="k">Based in</span><span class="v">Johannesburg, South Africa</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Projects</h2>
+      <span class="section-tag">Independent research</span>
+    </div>
+    <div class="positions">
+
+      <div class="position">
+        <div>
+          <div class="pos-ticker">PGM</div>
+          <span class="pos-status">Complete — 77%</span>
+        </div>
+        <div class="pos-body">
+          <h3>Global &amp; Domestic Determinants of PGM and SA PGM Stock Prices</h3>
+          <p>Honours research paper examining how platinum group metals price drivers transmit into JSE-listed PGM equity returns (Impala, Northam, Sibanye-Stillwater, Valterra), using ADF unit root tests and OLS regression with White heteroskedasticity-robust standard errors on Bloomberg data.</p>
+          <div class="pos-tags"><span>Econometrics</span><span>OLS / HC errors</span><span>Equity research</span></div>
+        </div>
+        <div class="pos-link">View paper →</div>
+      </div>
+
+      <div class="position">
+        <div>
+          <div class="pos-ticker">SAEL</div>
+          <span class="pos-status">In progress</span>
+        </div>
+        <div class="pos-body">
+          <h3>SA Election Cycles &amp; Market Behaviour: An Event Study</h3>
+          <p>Measuring abnormal returns on the JSE All Share and the rand around the 2019, 2021, and 2024 South African elections, using a market-model event study methodology to test whether political events produce statistically significant market reactions.</p>
+          <div class="pos-tags"><span>Event study</span><span>Market model</span><span>Political risk</span></div>
+        </div>
+        <div class="pos-link">In progress</div>
+      </div>
+
+      <div class="position">
+        <div>
+          <div class="pos-ticker">UCRT</div>
+          <span class="pos-status">Complete</span>
+        </div>
+        <div class="pos-body">
+          <h3>UCT Cancer Research Trust — Portfolio Performance &amp; IPS</h3>
+          <p>Group assignment producing a full equity portfolio performance report and Investment Policy Statement, including benchmarking, Brinson-Hood-Beebower attribution analysis, and active vs. passive strategy evaluation.</p>
+          <div class="pos-tags"><span>Performance attribution</span><span>IPS design</span><span>Portfolio mgmt</span></div>
+        </div>
+        <div class="pos-link">Available on request</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Experience</h2>
+      <span class="section-tag">Work &amp; leadership</span>
+    </div>
+    <div class="exp-list">
+      <div class="exp-item">
+        <div class="exp-date">2024 — 2025</div>
+        <div>
+          <h3>Investment Intern</h3>
+          <div class="org">Sentio Capital</div>
+          <p>Supported equity and multi-asset portfolio construction work.</p>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-date">2023 — 2025</div>
+        <div>
+          <h3>Sub-Committee Member, Investor Series</h3>
+          <div class="org">UCT InvestSoc</div>
+          <p>Co-organised events with 27Four Investment Managers, Momentum, and Waterborne Capital.</p>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-date">Ongoing</div>
+        <div>
+          <h3>Tutor</h3>
+          <div class="org">Edify / EmergencyTutors</div>
+          <p>Private tutoring across quantitative and academic subjects.</p>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-date">—</div>
+        <div>
+          <h3>IBM SA Watson Scholar</h3>
+          <div class="org">Merit-based bursary</div>
+          <p>Co-founder, UCT UEA.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let's talk markets.</h2>
+    <p style="color:var(--muted); max-width:42ch;">Open to graduate programmes, internships, and analyst roles across investment management, equity research, and risk. Reach out directly.</p>
+    <div class="contact-row">
+      <a href="mailto:your.email@example.com">your.email@example.com</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">CV (PDF)</a>
+    </div>
+    <div class="fine">Built &amp; maintained by Razeen — last updated 2026</div>
+  </div>
+</footer>
+
+</body>
+</html>
